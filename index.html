@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery Data Prep · ravhello</title>
+  <meta name="description" content="An interactive synthetic walkthrough of the delivery-data preparation notebook, including data checks, category encoding and a reproducible 60/20/20 split.">
+  <meta property="og:title" content="Delivery Data Prep · ravhello">
+  <meta property="og:description" content="An interactive synthetic walkthrough of the delivery-data preparation notebook, including data checks, category encoding and a reproducible 60/20/20 split.">
+  <meta property="og:url" content="https://ravhello.github.io/MLOps/">
+  <link rel="canonical" href="https://ravhello.github.io/MLOps/">
+  <link rel="stylesheet" href="project.css">
+  <link rel="icon" href="data:,">
+  <script src="walkthrough.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Project navigation">
+      <a href="https://ravhello.github.io/">ravhello · Project demos</a>
+      <a href="https://github.com/ravhello/MLOps">View repository on GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap" id="content">
+<section class="hero">
+      <div>
+        <p class="kicker">Notebook lab</p>
+        <h1>Delivery data prep</h1>
+        <p class="lead">An MLOps lab that prepares delivery records for a regression study. It standardizes fields, removes invalid observations and separates training, validation and test data.</p>
+        <div class="actions">
+          <a class="action primary" href="#walkthrough">Try the synthetic walkthrough</a>
+          <a class="action" href="https://github.com/ravhello/MLOps">Explore the repository</a>
+        </div>
+      </div>
+      <div class="sheet dark-sheet">
+        <p class="kicker">Notebook split</p>
+        <h2>One dataset. Three splits.</h2>
+        <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <dl class="stats">
+          <div><dt>Training</dt><dd>60%</dd></div>
+          <div><dt>Validation</dt><dd>20%</dd></div>
+          <div><dt>Test</dt><dd>20%</dd></div>
+        </dl>
+        <p class="hint">The notebook uses two random splits with seed 42. Counts round to whole records.</p>
+      </div>
+    </section>
+    <section class="block" id="walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">A synthetic delivery sample</h2>
+      <p>Step through the notebook’s preparation logic on invented routes and records. The walkthrough uses a separate JavaScript shuffle with the same split proportions. It can run entirely in your browser.</p>
+      <div class="controls" aria-label="Preparation steps">
+        <button type="button" data-stage="raw" aria-pressed="true">Raw sample</button>
+        <button type="button" data-stage="clean" aria-pressed="false">Clean and check</button>
+        <button type="button" data-stage="encode" aria-pressed="false">Encode categories</button>
+        <button type="button" data-stage="split" aria-pressed="false">Split the data</button>
+      </div>
+      <p id="sample-status" role="status">The walkthrough loads a small synthetic sample.</p>
+      <div class="table-wrap" role="region" aria-label="Scrollable synthetic records" tabindex="0">
+        <table>
+          <caption id="sample-caption">Synthetic delivery records</caption>
+          <thead><tr><th scope="col">Record</th><th scope="col">Volume</th><th scope="col">Weight</th><th scope="col" id="category-label">Sender / recipient</th></tr></thead>
+          <tbody id="sample-rows"></tbody>
+        </table>
+      </div>
+      <noscript><p>The walkthrough uses JavaScript. The preparation steps and split details are described below.</p></noscript>
+    </section>
+    <section class="block" aria-labelledby="scope-title">
+      <h2 id="scope-title">What the notebook covers</h2>
+      <div class="grid">
+        <article class="tile"><h3>Standardize fields</h3><p>Rename columns and drop fields outside the analysis. Keep the delivery measurements and selected categories.</p></article>
+        <article class="tile"><h3>Clean the sample</h3><p>Filter missing or zero weight and volume, then remove outliers with the interquartile range rule.</p></article>
+        <article class="tile"><h3>Prepare for modelling</h3><p>Encode sender and recipient categories and split the prepared data. The committed notebook stops at data preparation and splitting.</p></article>
+      </div>
+      <a href="https://github.com/ravhello/MLOps">Open the source repository</a>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://ravhello.github.io/">All project demos</a></div></footer>
+</body>
+</html>
