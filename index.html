@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Delivery Data Prep · Riccardo Ravello</title>
-  <meta name="description" content="An interactive synthetic walkthrough of delivery data checks, category encoding and a 60/20/20 split.">
+  <meta name="description" content="Inspect rejected delivery records, category encoding and the train, validation and test split on a synthetic sample.">
   <meta property="og:title" content="Delivery Data Prep · Riccardo Ravello">
-  <meta property="og:description" content="An interactive synthetic walkthrough of delivery data checks, category encoding and a 60/20/20 split.">
+  <meta property="og:description" content="Inspect rejected delivery records, category encoding and the train, validation and test split on a synthetic sample.">
   <meta property="og:url" content="https://ravhello.github.io/MLOps/">
   <meta property="og:image" content="https://ravhello.github.io/MLOps/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -15,10 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ravhello.github.io/MLOps/assets/social-preview.png">
   <meta name="twitter:image:alt" content="Delivery Data Prep page showing a 60 percent training, 20 percent validation and 20 percent test split.">
-  <script src="walkthrough.js" defer></script>
+  <script src="walkthrough.js?v=validation" defer></script>
   <link rel="canonical" href="https://ravhello.github.io/MLOps/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=validation">
   <link rel="stylesheet" href="/assets/portfolio/v1.css">
 </head>
 <body class="portfolio-page mlops-page">
@@ -66,6 +66,22 @@
           <button type="button" data-stage="split" aria-pressed="false">Split the data</button>
         </div>
         <p id="sample-status" role="status">The walkthrough loads a small synthetic sample.</p>
+        <section class="sample-evidence" id="sample-validation" aria-labelledby="sample-validation-title" hidden>
+          <div class="sample-evidence-head">
+            <h3 id="sample-validation-title">Why these rows were rejected</h3>
+            <p id="sample-allowed"></p>
+          </div>
+          <ul class="sample-rejections" id="sample-rejections"></ul>
+          <details>
+            <summary>Show the limits behind the outlier check</summary>
+            <p id="sample-iqr"></p>
+          </details>
+        </section>
+        <section class="sample-evidence sample-partitions" id="sample-partitions" aria-labelledby="sample-partitions-title" hidden>
+          <h3 id="sample-partitions-title">The split for this sample</h3>
+          <div class="sample-partition-bar" id="sample-partition-bar" aria-hidden="true"></div>
+          <dl class="sample-partition-labels" id="sample-partition-labels"></dl>
+        </section>
         <div class="table-wrap" role="region" aria-label="Synthetic records" tabindex="0">
           <table>
             <caption id="sample-caption">Synthetic delivery records</caption>
@@ -82,6 +98,17 @@
         <article><h3>Standardize fields</h3><p>Rename columns and keep the delivery measurements and selected categories.</p></article>
         <article><h3>Filter invalid records</h3><p>Remove missing and zero values and use the interquartile range to identify outliers.</p></article>
         <article><h3>Encode and split</h3><p>Encode sender and recipient categories and split the data for modelling.</p></article>
+      </div>
+    </section>
+    <section class="project-block" aria-labelledby="validation-notes-title">
+      <h2 id="validation-notes-title">How to keep the test set independent</h2>
+      <p>The original notebook calculates IQR thresholds and label mappings before splitting. For a held-out evaluation, fit data-dependent rules and encoders on training only. Reuse those fitted rules for validation and test. For repeated deliveries or time-dependent data, choose a split that respects the relevant grouping or chronology.</p>
+    </section>
+    <section class="project-block related-work" aria-labelledby="related-title">
+      <h2 id="related-title">Explore two other delivery data workflows</h2>
+      <p>These separate synthetic cases cover decisions beyond data preparation. The address replay matches complete destination keys and flags discrepancies. The weight replay estimates missing values and compares prediction error on four shipments with known weights.</p>
+      <div class="project-actions">
+        <a href="/technical-replays/delivery-data/">Open the delivery data replays <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
