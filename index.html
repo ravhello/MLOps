@@ -15,10 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ravhello.github.io/MLOps/assets/social-preview.png">
   <meta name="twitter:image:alt" content="Delivery Data Prep page showing a 60 percent training, 20 percent validation and 20 percent test split.">
-  <script src="walkthrough.js?v=validation" defer></script>
+  <script src="walkthrough.js?v=validation-replay" defer></script>
   <link rel="canonical" href="https://ravhello.github.io/MLOps/">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="project.css?v=validation">
+  <link rel="stylesheet" href="project.css?v=validation-replay">
   <link rel="stylesheet" href="/assets/portfolio/v1.css">
 </head>
 <body class="portfolio-page mlops-page">
@@ -57,7 +57,7 @@
     </section>
     <section class="project-block" id="walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title">Walk through a synthetic delivery sample</h2>
-      <p>Try the preparation steps on invented routes and records. The browser uses its own shuffle with the notebook’s split proportions.</p>
+      <p>Follow the rules as they reject rows, remap categories and assign each remaining record to a partition. The browser uses a fixed synthetic sample and its own shuffle with the notebook’s split proportions.</p>
       <div class="walkthrough">
         <div class="controls" role="group" aria-label="Preparation steps">
           <button type="button" data-stage="raw" aria-pressed="true">Raw sample</button>
@@ -65,17 +65,25 @@
           <button type="button" data-stage="encode" aria-pressed="false">Encode categories</button>
           <button type="button" data-stage="split" aria-pressed="false">Split the data</button>
         </div>
+        <div class="sample-playback" id="sample-playback" hidden>
+          <button type="button" id="sample-play">Play</button>
+          <label for="sample-time">Replay position</label>
+          <input type="range" id="sample-time" min="0" max="17000" value="0" step="50">
+          <output id="sample-clock" for="sample-time">0:00 / 0:17</output>
+        </div>
         <p id="sample-status" role="status">The walkthrough loads a small synthetic sample.</p>
+        <p class="sample-decision" id="sample-decision" hidden></p>
         <section class="sample-evidence" id="sample-validation" aria-labelledby="sample-validation-title" hidden>
           <div class="sample-evidence-head">
             <h3 id="sample-validation-title">Why these rows were rejected</h3>
             <p id="sample-allowed"></p>
           </div>
           <ul class="sample-rejections" id="sample-rejections"></ul>
-          <details>
-            <summary>Show the limits behind the outlier check</summary>
-            <p id="sample-iqr"></p>
-          </details>
+          <p class="sample-rule" id="sample-iqr"></p>
+        </section>
+        <section class="sample-evidence" id="sample-encoding" aria-labelledby="sample-encoding-title" hidden>
+          <h3 id="sample-encoding-title">Category dictionaries</h3>
+          <dl class="sample-encoding" id="sample-encoding-map"></dl>
         </section>
         <section class="sample-evidence sample-partitions" id="sample-partitions" aria-labelledby="sample-partitions-title" hidden>
           <h3 id="sample-partitions-title">The split for this sample</h3>
