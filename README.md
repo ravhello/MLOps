@@ -2,13 +2,13 @@
 
 An MLOps walkthrough for preparing delivery records before a regression study. The [notebook](standardized_model_comparison.ipynb) standardizes column names, filters missing and zero measurements, applies interquartile-range checks to volume and weight, encodes sender and recipient labels, and creates a 60/20/20 train, validation and test split with seed 42.
 
-**[Inspect the 16-record browser walkthrough](https://ravhello.github.io/MLOps/#walkthrough)** · [Delivery data technical replays](https://ravhello.github.io/technical-replays/delivery-data/)
+**[Run the 16-record preparation replay](https://ravhello.github.io/MLOps/#walkthrough)**
 
 ## Explore the three examples
 
 | Example | What you can inspect |
 | --- | --- |
-| [Delivery Data Prep](https://ravhello.github.io/MLOps/#walkthrough) | Follow an invented 16-row dataset through validation, integer encoding and splitting. See why three rows are rejected and where each of the 13 retained rows is assigned. |
+| [Delivery Data Prep](https://ravhello.github.io/MLOps/#walkthrough) | Follow an invented 16-row dataset through validation, integer encoding and splitting. Watch the rules reject three rows, translate sender and recipient labels into codes, and assign each of the 13 retained rows to its partition. |
 | [Shipment address normalization](https://insightfully.it/en/projects/#logistica) | Match complete, normalized delivery addresses. Incomplete addresses and inconsistent country or postcode information go to review. |
 | [Shipment weight imputation](https://insightfully.it/en/projects/#imputazione) | Estimate a missing weight and compare prediction errors on four separate shipments with known weights. |
 
